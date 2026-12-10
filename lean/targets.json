@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221207-8E0F-MiXuYangConjectureOnOddStackSortingTime",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every odd integer $n\\ge 3$, determine whether the following equality holds for the single stack map $t$.\n\n$$\\max_{\\pi\\in S_n}m_t(\\pi)=2n-3.$$",
+          "title": "Maximum sorting time for odd lengths in the Mi–Xu–Yang stack",
+          "value": "Determine the sharp number of passes required to sort an odd-length permutation in the worst case under repeated application of the single partially restricted stack."
+        },
+        "zh": {
+          "statement": "对每个奇整数 $n\\ge 3$，判断单独迭代栈映射 $t$ 的最大排序次数是否满足下式。\n\n$$\\max_{\\pi\\in S_n}m_t(\\pi)=2n-3.$$",
+          "title": "Mi、Xu 与 Yang 的部分受限栈在奇数长度上的最大排序次数",
+          "value": "确定单独迭代这台部分受限栈时，奇数长度排列在最坏情况下达到恒等排列所需的确切次数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jared Mi",
+          "Jeffrey Xu",
+          "Jason Yang"
+        ],
+        "locator": "Partially Restricted Stacks as Functions, printed page 4, odd-length branch of Conjecture 4.1.",
+        "path": "README.md",
+        "prior_credit": "Jared Mi, Jeffrey Xu, and Jason Yang posed the conjecture. Their Theorem 4.2 proves eventual sorting. Lemma 4.6 and Corollary 4.2 give inputs with the conjectured sorting time at every eligible odd length. The universal upper bound remains open in the article.",
+        "revision": "dfd1c4ceac6b21f47ea72071f5074f32e38d8dd3",
+        "sha256": "94b88d87d6080b56f9064a891f100025b96c4757c1485ac8038f021e2726132d"
+      },
+      "state": "preparing",
+      "target_digest": "4fad38680fbce54250aa764946ef2dea7cd1598c95b914df4a5782ef54385135"
+    }
+  }
 }
