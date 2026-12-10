@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length three is included and the next eligible length is five. Length one falls below the lower bound.",
+      "clause": "odd-length-scope",
+      "conclusion": "Every length satisfying both guards must have the proposed maximum for the single stack map.",
+      "definitions": "Natural-number parity is expressed by remainder one upon division by two.",
+      "dependencies": "The length and parity tests use only natural-number arithmetic in the frozen target.",
+      "hypotheses": "The inequalities and parity test are the two guards before the proposition for each length.",
+      "nonvacuity": "There are infinitely many eligible lengths, beginning with three, and each has a nonempty permutation domain.",
+      "quantifiers": "The length is universally quantified across every odd integer from three onward.",
+      "scope_and_credit": "Mi, Xu, and Yang explicitly state the odd-length branch of Conjecture 4.1 on page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length three there are six admissible permutations. The list containing one, two, and three in order is among them.",
+      "clause": "permutation-domain",
+      "conclusion": "The maximum is taken over precisely the lists that rearrange the identity permutation.",
+      "definitions": "The ascending list from one through the length represents the identity. The list permutation predicate fixes exactly its entries.",
+      "dependencies": "The target uses the shifted list range for labels and the Mathlib list permutation relation for membership.",
+      "hypotheses": "Both conjuncts use the same permutation predicate against the identity, which enforces length and distinctness.",
+      "nonvacuity": "The identity list is an admissible input at every length, so the universal condition has a genuine domain.",
+      "quantifiers": "For each eligible length the upper bound ranges over every permutation and attainment requires one permutation.",
+      "scope_and_credit": "Section 2 of the source uses permutations of length n and defines the identity as the ascending permutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty stack accepts the next item. A two-element prospective stack accepts either relative order of its distinct entries.",
+      "clause": "stack-push-rule",
+      "conclusion": "The push is performed exactly when prepending the input entry to the top-first stack yields one of the two strict orders.",
+      "definitions": "Because entries are distinct, a list missing one of the increasing and decreasing pair patterns is strictly monotone. Adjacent comparisons then characterize the relevant order.",
+      "dependencies": "Transitivity of the natural-number order justifies testing neighbors to decide the order of every pair.",
+      "hypotheses": "The input is a permutation and processing only moves its entries. The prospective stack therefore still has distinct entries.",
+      "nonvacuity": "A prospective stack with both kinds of pair fails the test. For example, the distinct entries two, three, one have both kinds.",
+      "quantifiers": "At each step the push rule tests the prospective stack for the current input entry.",
+      "scope_and_credit": "Sections 1 and 2 specify the stack rule and pattern containment. Lemma 3.1 explains the equivalent avoidance criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pass on empty input has empty output. A pass on a singleton pushes that item and then emits it.",
+      "clause": "retry-and-flush",
+      "conclusion": "Each rejected push emits the former top and retries the same item on the rest. The final concatenation emits the remaining stack top first.",
+      "definitions": "The recursive pair consists of the popped output prefix and the stack after the successful push. The stack lists its top first.",
+      "dependencies": "Structural recursion implements repeated pops and the left fold accumulates the output in the order of the paper’s algorithm.",
+      "hypotheses": "The pass begins with empty output and stack. A failed push leaves the current input entry to be retried.",
+      "nonvacuity": "Success is available on an empty stack. A failed push strictly shortens the stack before the retry.",
+      "quantifiers": "One application consumes the input list left to right and handles each entry until its push succeeds.",
+      "scope_and_credit": "The push, pop, and final output order follow Section 1 and its worked examples. Section 2 names this map as t.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity input arrives at step zero, since zero iterations return the input and there are no earlier natural steps.",
+      "clause": "first-arrival",
+      "conclusion": "The predicate expresses the least nonnegative number of passes that reaches the identity.",
+      "definitions": "The first-hit predicate requires the specified iterate to equal the identity and every earlier iterate to differ.",
+      "dependencies": "Function iteration uses the single stack map. Minimality is represented directly by the universal exclusion of earlier hits.",
+      "hypotheses": "The identity is the ascending list for the given length. The input domain is the permutations at that length.",
+      "nonvacuity": "Theorem 4.2 establishes eventual arrival, so the set of hit times has a least element for every permutation.",
+      "quantifiers": "The count is a natural number and every smaller natural-number iterate is tested for an earlier arrival.",
+      "scope_and_credit": "The definition immediately before Conjecture 4.1 includes zero and describes reaching the identity for the first time.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the least length, three, the proposed count is three. Lemma 4.6 gives the witness with entries two, one, three.",
+      "clause": "sharp-worst-case",
+      "conclusion": "Every permutation must first reach the identity within the proposed count, and some permutation must first reach it at that exact count.",
+      "definitions": "The proposed count is twice the length minus three. The first-hit predicate fixes the quantity maximized.",
+      "dependencies": "The maximum equality is expressed using the bound and witness directly. Lemma 4.6 and Corollary 4.2 supply attainment in the paper.",
+      "hypotheses": "This pair of requirements is imposed for each odd natural length at least three, and only over permutations of the identity.",
+      "nonvacuity": "Theorem 4.2 gives existence of arrival times and the permutation domain is finite and nonempty. The witness establishes sharpness.",
+      "quantifiers": "The upper bound is universal over permutations, and the attainment witness is existential at each eligible length.",
+      "scope_and_credit": "The paper attributes the conjectured equality and the partial attainment result to Mi, Xu, and Yang. The universal bound remains open in that version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "255c7864a7d92ca60f22d0353cf9a100cd679437170509a2e962a8b88f8ee453",
+  "repository": "lean4human/L4H-20261210-221207-8E0F-MiXuYangConjectureOnOddStackSortingTime",
+  "reviewer_operation": "site-review-7MmfdWCnjR9e64rMAtiWHEf0X7rHEx2DfGMn3EnZR04",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact README clauses cover the odd length guard, the permutation domain and identity, the push rule, the retry and flush order, the first arrival convention and the sharp maximum. The source’s odd branch explicitly specifies that same length range, map, minimum time and value. The two Lean conjuncts account for the universal upper bound and attainment. The proof of eventual sorting and the attained value are attributed to the authors at their original locations.",
+  "source_digest": "94b88d87d6080b56f9064a891f100025b96c4757c1485ac8038f021e2726132d",
+  "target_id": "proposition"
+}
