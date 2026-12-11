@@ -24,6 +24,30 @@
           "value": "确定单独迭代这台部分受限栈时，奇数长度排列在最坏情况下达到恒等排列所需的确切次数。"
         }
       },
+      "review": {
+        "boundary_cases": "Length three is included. The identity input has first-hit count zero. The source provides the permutation two, one, three as an attainment witness at length three.",
+        "correspondence": {
+          "conclusion": "The Lean conjunction pairs an upper bound of twice the length minus three for every input with an input that first arrives at exactly that bound.",
+          "correspondence": "The first-hit relation, universal bound and attainment witness together express the exact maximum over the finite nonempty permutation domain.",
+          "definitions": "A pass uses the top-first stack with at most one of the two pair patterns present. Sorting time is the least nonnegative pass count reaching the identity.",
+          "hypotheses": "The length is odd and at least three. The inputs at each such length are exactly the permutations of the ascending list.",
+          "reviewer": "site-review-7MmfdWCnjR9e64rMAtiWHEf0X7rHEx2DfGMn3EnZR04",
+          "scope": "The reviewed proposition is the explicitly stated odd branch for repeated applications of the single stack map.",
+          "source_statement": "Printed page four of Partially Restricted Stacks as Functions explicitly proposes the odd-length equality in Conjecture 4.1."
+        },
+        "dependencies": "The Lean target imports list infrastructure from Mathlib. The paper supplies the stack algorithm, eventual sorting and attainment in Sections 1 through 4.",
+        "domains": "Natural lengths and pass counts implement the source’s ranges. The list permutation relation restricts inputs to the required finite permutation domain.",
+        "evidence": {
+          "audit_sha256": "dd83357238b0299a92487c46ac7c16425185b7990a575bcacd71f1f4fb522308",
+          "owner_pull_request": 1,
+          "proposal_sha256": "255c7864a7d92ca60f22d0353cf9a100cd679437170509a2e962a8b88f8ee453"
+        },
+        "nonvacuity": "Eligible lengths exist and the identity is an admissible input at every such length. The source gives both eventual sorting and a sharp-count witness.",
+        "preparer": "site-publication-dfd1c4ceac6b21f47ea72071f5074f32e38d8dd3",
+        "reviewer": "site-review-7MmfdWCnjR9e64rMAtiWHEf0X7rHEx2DfGMn3EnZR04",
+        "source_sha256": "94b88d87d6080b56f9064a891f100025b96c4757c1485ac8038f021e2726132d",
+        "target_digest": "4fad38680fbce54250aa764946ef2dea7cd1598c95b914df4a5782ef54385135"
+      },
       "source": {
         "authors": [
           "Jared Mi",
@@ -36,7 +60,7 @@
         "revision": "dfd1c4ceac6b21f47ea72071f5074f32e38d8dd3",
         "sha256": "94b88d87d6080b56f9064a891f100025b96c4757c1485ac8038f021e2726132d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4fad38680fbce54250aa764946ef2dea7cd1598c95b914df4a5782ef54385135"
     }
   }

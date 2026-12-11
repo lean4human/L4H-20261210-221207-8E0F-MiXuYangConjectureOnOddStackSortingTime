@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every odd integer $n\\ge 3$, determine whether the following equality holds for the single stack map $t$.",
+      "id": "odd-length-scope",
+      "lean_fragment": "∀ n : Nat, 3 ≤ n → n % 2 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_n$ be the set of permutations of $\\{1,\\ldots,n\\}$ and write $\\mathrm{id}_n=(1,2,\\ldots,n)$.",
+      "id": "permutation-domain",
+      "lean_fragment": "let identity := (List.range n).map Nat.succ\n    let bound := 2 * n - 3\n    let firstHit := fun (pi : List Nat) (j : Nat) =>\n      (t^[j]) pi = identity ∧ ∀ i : Nat, i < j → (t^[i]) pi ≠ identity\n    (∀ pi : List Nat, pi.Perm identity →\n      ∃ j : Nat, j ≤ bound ∧ firstHit pi j) ∧\n    (∃ pi : List Nat, pi.Perm identity ∧ firstHit pi bound)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Push the next input entry if the resulting stack, read from top to bottom, does not contain both an increasing pair (pattern $12$) and a decreasing pair (pattern $21$). The entries of a pair need not be adjacent.",
+      "id": "stack-push-rule",
+      "lean_fragment": "let rec ordered (compare : Nat → Nat → Bool) (current : Nat) (tail : List Nat) : Bool :=\n    match tail with\n    | [] => true\n    | following :: rest => compare current following && ordered compare following rest\n  let rec push (x : Nat) (stack : List Nat) : List Nat × List Nat :=\n    match stack with\n    | [] => ([], [x])\n    | top :: rest =>\n      if ordered (fun a b => decide (a < b)) x stack ||\n         ordered (fun a b => decide (b < a)) x stack then\n        ([], x :: stack)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map $t=s_{(\\{12,21\\},1)}$ processes its input from left to right, beginning with an empty stack and an empty output. Push the next input entry if the resulting stack, read from top to bottom, does not contain both an increasing pair (pattern $12$) and a decreasing pair (pattern $21$). The entries of a pair need not be adjacent. If the push is forbidden, pop the top entry to the end of the output and retry the same input entry. When the input is exhausted, pop the remaining entries to the output in stack order. The resulting permutation is $t(\\pi)$.",
+      "id": "retry-and-flush",
+      "lean_fragment": "let rec push (x : Nat) (stack : List Nat) : List Nat × List Nat :=\n    match stack with\n    | [] => ([], [x])\n    | top :: rest =>\n      if ordered (fun a b => decide (a < b)) x stack ||\n         ordered (fun a b => decide (b < a)) x stack then\n        ([], x :: stack)\n      else\n        let (popped, nextStack) := push x rest\n        (top :: popped, nextStack)\n  let t : List Nat → List Nat := fun input =>\n    let result := input.foldl (fun (state : List Nat × List Nat) x =>\n      let (popped, nextStack) := push x state.2\n      (state.1 ++ popped, nextStack)) ([], [])\n    result.1 ++ result.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $m_t(\\pi)=\\min\\{j\\in\\mathbb Z_{\\ge 0}:t^j(\\pi)=\\mathrm{id}_n\\}$, with $t^0$ the identity map. The authors prove that such an iterate exists for every permutation.",
+      "id": "first-arrival",
+      "lean_fragment": "let firstHit := fun (pi : List Nat) (j : Nat) =>\n      (t^[j]) pi = identity ∧ ∀ i : Nat, i < j → (t^[i]) pi ≠ identity",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\max_{\\pi\\in S_n}m_t(\\pi)=2n-3.$$",
+      "id": "sharp-worst-case",
+      "lean_fragment": "let bound := 2 * n - 3\n    let firstHit := fun (pi : List Nat) (j : Nat) =>\n      (t^[j]) pi = identity ∧ ∀ i : Nat, i < j → (t^[i]) pi ≠ identity\n    (∀ pi : List Nat, pi.Perm identity →\n      ∃ j : Nat, j ≤ bound ∧ firstHit pi j) ∧\n    (∃ pi : List Nat, pi.Perm identity ∧ firstHit pi bound)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dfd1c4ceac6b21f47ea72071f5074f32e38d8dd3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement asks for an upper bound of twice the length minus three for every permutation and for a permutation whose first arrival takes exactly that many passes.",
+      "credit": "Jared Mi, Jeffrey Xu, and Jason Yang proposed the odd branch in Conjecture 4.1. Their Theorem 4.2 proves eventual sorting, and Lemma 4.6 and Corollary 4.2 establish attainment of the proposed value.",
+      "motivation": "For each odd length starting at three, the conjecture asks for the exact worst-case number of passes of the partially restricted stack needed to reach the identity for the first time.",
+      "statement": "For every odd integer $n\\ge 3$, determine whether the following equality holds for the single stack map $t$.\n\n$$\\max_{\\pi\\in S_n}m_t(\\pi)=2n-3.$$",
+      "title": "Maximum sorting time for odd lengths in the Mi–Xu–Yang stack"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求所有排列均在长度的两倍减三次以内首次到达恒等排列，并要求每个适用长度都有排列恰好用这么多次。",
+      "credit": "Jared Mi、Jeffrey Xu 与 Jason Yang 在猜想 4.1 中提出奇数分支。他们的定理 4.2 证明有限次可排序性，引理 4.6 和推论 4.2 证明了猜想值能够达到。",
+      "motivation": "这项猜想要确定每个至少为三的奇数长度上，单独迭代部分受限栈时，首次到达恒等排列所需次数的最坏值。",
+      "statement": "对每个奇整数 $n\\ge 3$，判断单独迭代栈映射 $t$ 的最大排序次数是否满足下式。\n\n$$\\max_{\\pi\\in S_n}m_t(\\pi)=2n-3.$$",
+      "title": "Mi、Xu 与 Yang 的部分受限栈在奇数长度上的最大排序次数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221207-8E0F-MiXuYangConjectureOnOddStackSortingTime",
+  "review_scope": {
+    "boundary_cases": "Length three is included. The identity input has first-hit count zero. The source provides the permutation two, one, three as an attainment witness at length three.",
+    "correspondence": {
+      "conclusion": "The Lean conjunction pairs an upper bound of twice the length minus three for every input with an input that first arrives at exactly that bound.",
+      "correspondence": "The first-hit relation, universal bound and attainment witness together express the exact maximum over the finite nonempty permutation domain.",
+      "definitions": "A pass uses the top-first stack with at most one of the two pair patterns present. Sorting time is the least nonnegative pass count reaching the identity.",
+      "hypotheses": "The length is odd and at least three. The inputs at each such length are exactly the permutations of the ascending list.",
+      "reviewer": "site-review-7MmfdWCnjR9e64rMAtiWHEf0X7rHEx2DfGMn3EnZR04",
+      "scope": "The reviewed proposition is the explicitly stated odd branch for repeated applications of the single stack map.",
+      "source_statement": "Printed page four of Partially Restricted Stacks as Functions explicitly proposes the odd-length equality in Conjecture 4.1."
+    },
+    "dependencies": "The Lean target imports list infrastructure from Mathlib. The paper supplies the stack algorithm, eventual sorting and attainment in Sections 1 through 4.",
+    "domains": "Natural lengths and pass counts implement the source’s ranges. The list permutation relation restricts inputs to the required finite permutation domain.",
+    "nonvacuity": "Eligible lengths exist and the identity is an admissible input at every such length. The source gives both eventual sorting and a sharp-count witness.",
+    "preparer": "site-publication-dfd1c4ceac6b21f47ea72071f5074f32e38d8dd3",
+    "reviewer": "site-review-7MmfdWCnjR9e64rMAtiWHEf0X7rHEx2DfGMn3EnZR04",
+    "source_sha256": "94b88d87d6080b56f9064a891f100025b96c4757c1485ac8038f021e2726132d",
+    "target_digest": "4fad38680fbce54250aa764946ef2dea7cd1598c95b914df4a5782ef54385135"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jared Mi",
+      "Jeffrey Xu",
+      "Jason Yang"
+    ],
+    "locator": "Partially Restricted Stacks as Functions, printed page 4, odd-length branch of Conjecture 4.1.",
+    "path": "README.md",
+    "prior_credit": "Jared Mi, Jeffrey Xu, and Jason Yang posed the conjecture. Their Theorem 4.2 proves eventual sorting. Lemma 4.6 and Corollary 4.2 give inputs with the conjectured sorting time at every eligible odd length. The universal upper bound remains open in the article.",
+    "revision": "dfd1c4ceac6b21f47ea72071f5074f32e38d8dd3",
+    "sha256": "94b88d87d6080b56f9064a891f100025b96c4757c1485ac8038f021e2726132d"
+  },
+  "source_digest": "94b88d87d6080b56f9064a891f100025b96c4757c1485ac8038f021e2726132d",
+  "sources": {
+    "README.md": {
+      "sha256": "94b88d87d6080b56f9064a891f100025b96c4757c1485ac8038f021e2726132d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Sublists\n\ndef wishpool_target_prop : Prop :=\n  let rec ordered (compare : Nat → Nat → Bool) (current : Nat) (tail : List Nat) : Bool :=\n    match tail with\n    | [] => true\n    | following :: rest => compare current following && ordered compare following rest\n  let rec push (x : Nat) (stack : List Nat) : List Nat × List Nat :=\n    match stack with\n    | [] => ([], [x])\n    | top :: rest =>\n      if ordered (fun a b => decide (a < b)) x stack ||\n         ordered (fun a b => decide (b < a)) x stack then\n        ([], x :: stack)\n      else\n        let (popped, nextStack) := push x rest\n        (top :: popped, nextStack)\n  let t : List Nat → List Nat := fun input =>\n    let result := input.foldl (fun (state : List Nat × List Nat) x =>\n      let (popped, nextStack) := push x state.2\n      (state.1 ++ popped, nextStack)) ([], [])\n    result.1 ++ result.2\n  ∀ n : Nat, 3 ≤ n → n % 2 = 1 →\n    let identity := (List.range n).map Nat.succ\n    let bound := 2 * n - 3\n    let firstHit := fun (pi : List Nat) (j : Nat) =>\n      (t^[j]) pi = identity ∧ ∀ i : Nat, i < j → (t^[i]) pi ≠ identity\n    (∀ pi : List Nat, pi.Perm identity →\n      ∃ j : Nat, j ≤ bound ∧ firstHit pi j) ∧\n    (∃ pi : List Nat, pi.Perm identity ∧ firstHit pi bound)\n",
+    "state": "preparing",
+    "target_digest": "4fad38680fbce54250aa764946ef2dea7cd1598c95b914df4a5782ef54385135"
+  },
+  "target_id": "proposition"
+}
